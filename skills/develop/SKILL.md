@@ -2,21 +2,21 @@
 name: develop
 description: Use when the user runs /develop: works through open requirements in Tasks.md one after another on its own, verifies them, and logs each finished one in Review.md.
 ---
-# /develop: Anforderungen selbständig abarbeiten
-## Ablauf
-1. Lies Tasks.md. Nimm alle Einträge mit Status "offen" in der Reihenfolge der Datei (Abhängigkeiten zuerst).
-2. Für jeden Eintrag:
-- Status auf "läuft" setzen.
-- Umsetzung nach den Schritten im Eintrag; bei kleinen Abweichungen selbst entscheiden und notieren.
-- Prüfen: Tests/Build laufen lassen, Abnahmekriterien einzeln abhaken.
-- Bei Git-Repo: eigener Commit pro Anforderung auf einem gemeinsamen Branch, Commit-Message mit ID (z. B. "R-001: Titel").
-- Status auf "erledigt" setzen und einen Eintrag in Review.md anhängen:
-## R-001 Titel
-Ergebnis: was wurde gebaut
-Geänderte Dateien: ...
-Prüfung: was wurde wie getestet, Ergebnis
-Offene Punkte: ...
-Präsentiert: nein
-3. Kommt ein Blocker oder eine Frage, die nur Andreas klären kann: Eintrag auf "wartet auf Andreas" setzen, Grund notieren, und mit dem nächsten Eintrag weitermachen. Nicht anhalten.
-4. Fehlgeschlagene Prüfungen ehrlich festhalten, nie als erledigt melden.
-5. Am Ende kurze Zusammenfassung: erledigt, wartet, fehlgeschlagen. Hinweis auf /present.
+# /develop: Work through requirements autonomously
+## Steps
+1. Read Tasks.md. Take all entries with status "open" in file order (dependencies first).
+2. For each entry:
+- Set status to "in progress".
+- Implement following the steps in the entry; decide small deviations yourself and note them.
+- Verify: run tests/build, check off each acceptance criterion.
+- In a Git repo: one commit per requirement on a shared branch, commit message with the ID (e.g. "R-001: Title").
+- Set status to "done" and append an entry to Review.md:
+## R-001 Title
+Result: what was built
+Changed files: ...
+Verification: what was tested and how, result
+Open points: ...
+Presented: no
+3. If a blocker or a question comes up that only Andreas can answer: set the entry to "waiting for Andreas", note the reason, and continue with the next entry. Do not stop.
+4. Record failed checks honestly; never report them as done.
+5. At the end, a short summary: done, waiting, failed. Point to /present.
