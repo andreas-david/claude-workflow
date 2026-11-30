@@ -1,0 +1,6 @@
+{
+  "name": "workflow",
+  "description": "Requirement-to-approval workflow: /define, /develop, /present.",
+  "author": { "name": "Andreas David" },
+  "repository": "https://github.com/andreas-david/claude-workflow"
+}

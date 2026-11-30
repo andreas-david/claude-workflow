@@ -1,0 +1,11 @@
+{
+  "name": "claude-workflow",
+  "owner": { "name": "Andreas David" },
+  "plugins": [
+    {
+      "name": "workflow",
+      "source": "./",
+      "description": "Requirement-to-approval workflow: /define, /develop, /present."
+    }
+  ]
+}
