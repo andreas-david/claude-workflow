@@ -13,6 +13,21 @@ Andreas does not want to read. He wants to see the result and decide. You do all
 - The result MUST be visible on the right (side panel / built-in browser / preview) before you ask. Never present text-only.
 - If something is a real problem Andreas must know (e.g. a check failed), say it in one short sentence, not a list.
 
+## Message template (use exactly this, nothing more)
+```
+**R-001 Title** (2 of 5)
+<1-2 sentences: what the task was and what changed, in plain words>
+```
+Then, if the result is not in the side panel already, the material itself: an image/screenshot, or a short before/after excerpt (max. 5 lines), or one link. Then the decision question (section 2).
+
+Before sending, check your draft: does it contain a code block, a command, a path to run, "Selbst prüfen"/"check yourself", "Offen"/"Open"/"Stand"/"Status", a bullet list, or more than 2 sentences of prose? If yes, delete it and do that part yourself instead.
+
+## Every kind of result has something to show
+- Web page or UI, also for small text or copy changes: start the dev server/preview yourself (e.g. `npm run dev`, `vite preview`) and open the changed spot in the side panel. "Only a text change" is no reason to skip the preview.
+- Text, content, or copy outside a running page: show a before/after excerpt in the chat or open the rendered file on the right.
+- Images, design, prototype: open them on the right.
+- Backend, config, scripts: a screenshot or short excerpt of the output/test result, or a summary page from `presentation/<ID>/` on the right.
+
 ## 1. Prepare the preview yourself (before writing anything)
 Use the "Preview" and "Material" fields in Review.md, the project's README/CLAUDE.md, and package.json/scripts to find out how to run it.
 - Check out the entry's branch (or worktree) noted in Review.md. Stash or commit nothing of Andreas's own work without asking; if the working tree is dirty, use a separate worktree.
@@ -27,11 +42,14 @@ Ask as a real user input with the session's structured question tool (AskUserQue
 - Exactly two options:
   1. **Approved** (abgenommen)
   2. **Rejected with reason/correction** (abgelehnt mit Begründung/Korrektur), with free text for the reason
+- If /develop left an open question (e.g. "Geschäftsprozess" vs. "Geschäftsprozesse"), put it into the question text in one short clause, e.g. `R-001 Title: approved? (I used "Geschäftsprozesse" in the plural.)`. Never as a separate list. Things you did not test: test them yourself now, or leave them out.
 - If rejected without a reason, ask once for it. Never continue without a decision.
 
 ## 3. Act on the decision
 **Approved** means Andreas approves shipping this entry. Do everything yourself, without further questions:
-- Merge the entry's branch into main (or the project's default branch) and resolve trivial conflicts; push.
+- Git project: commit anything uncommitted for this entry, merge the entry's branch into main (or the project's default branch), resolve trivial conflicts, push.
+- Not a Git project: build if needed and upload the result the way the project does it.
+- Respect the constraints in the "Deploy" field (e.g. folders that must not be overwritten). They are for you, not for the chat.
 - Upload/deploy the way the project does it (deploy script, CI on push, hosting CLI; see README/CLAUDE.md and the "Deploy" field in Review.md). Wait for it to finish and check the live page once.
 - Set "Presented: yes, approved" in Review.md and the entry in Tasks.md to "done".
 - Confirm in one sentence (e.g. "R-003 is live."). If merge or deploy fails, say so in one sentence, fix what you can, and keep the entry marked.

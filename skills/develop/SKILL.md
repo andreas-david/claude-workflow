@@ -59,11 +59,11 @@ Summary: 1-2 sentences on what was requested, in plain words
 Result: what was built
 Branch: the branch (or worktree path) with this change
 Preview: how /present starts it itself: working directory, start command(s), URL and path of the changed page (e.g. frontend/, npm run build && npx vite preview, http://localhost:4173/en#features)
-Deploy: how it goes live after approval (merge to main + push, deploy script, CI), if known
+Deploy: how it goes live after approval (merge to main + push, deploy script, CI, upload target) and any constraints (e.g. folders on the server that must not be overwritten)
 Material: what /present shows in the side panel to prove how the task was solved, e.g. a URL of the running page, screenshots, a prototype, a rendered text/document, a before/after comparison (paths under presentation/R-001/ or URLs)
 Changed files: ...
 Verification: what was tested and how, result
-Open points: ...
+Open points: only real questions for Andreas, one line each (/present asks them inside the approval question); test everything else yourself instead of listing it as untested
 Presented: no
 4. If a blocker or a question comes up that only Andreas can answer: set the entry to "waiting for Andreas", note the reason (also in the checklist), and continue with the next entry. Do not stop.
 5. Record failed checks honestly; never report them as done.
