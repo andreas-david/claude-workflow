@@ -51,12 +51,15 @@ Then create the live checklist (see above).
 - Set status to "in progress" in Tasks.md and in the checklist.
 - Implement following the steps in the entry (yourself or via a subagent); decide small deviations yourself and note them.
 - Verify: run tests/build, check off each acceptance criterion; use a review subagent where useful (see above).
-- In a Git repo: one commit per requirement on a shared branch, commit message with the ID (e.g. "R-001: Title").
+- In a Git repo: one commit per requirement on a shared branch, commit message with the ID (e.g. "R-001: Title"). Do not merge to main, push to production, or deploy: that happens in /present after approval.
 - Create presentation material (required, see "Presentation material" below). An entry without material is not done.
 - Set status to "done", tick it in the checklist, and append an entry to Review.md:
 ## R-001 Title
 Summary: 1-2 sentences on what was requested, in plain words
 Result: what was built
+Branch: the branch (or worktree path) with this change
+Preview: how /present starts it itself: working directory, start command(s), URL and path of the changed page (e.g. frontend/, npm run build && npx vite preview, http://localhost:4173/en#features)
+Deploy: how it goes live after approval (merge to main + push, deploy script, CI), if known
 Material: what /present shows in the side panel to prove how the task was solved, e.g. a URL of the running page, screenshots, a prototype, a rendered text/document, a before/after comparison (paths under presentation/R-001/ or URLs)
 Changed files: ...
 Verification: what was tested and how, result

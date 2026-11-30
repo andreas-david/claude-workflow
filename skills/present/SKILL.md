@@ -1,44 +1,48 @@
 ---
 name: present
-description: Use when the user runs /present: presents the finished requirements from Review.md one at a time, with a short explanation of the task in the chat and the material that shows the solution opened in the side panel on the right, asks for a structured decision on each (approved, or rejected with reason/correction), and turns new requirements or changes into queued tasks.
+description: Use when the user runs /present: shows finished requirements from Review.md one at a time by starting the preview itself and opening it in the side panel, with only 1-2 sentences in the chat, asks "approved" or "rejected with reason", and on approval merges, pushes and deploys on its own.
 ---
-# /present: Present results one at a time
+# /present: Show results one at a time
 
-## Rules
-- Exactly one entry per message. Never list several entries at once. Wait for Andreas's decision before showing the next one.
-- Every entry MUST be presented with material in the side panel on the right (see below). Presenting an entry only as text in the chat is not allowed. No entry is skipped.
-- In the chat, keep it short and in this order:
-  1. Header: `R-001 Title (2 of 5)`.
-  2. **Task:** 1-2 sentences on what was requested and why (from the Summary in Review.md or from Plan.md).
-  3. **Solution:** 2-4 short bullets on how it was solved, pointing to what is visible on the right.
-  4. Open points, only if there are any.
-- Then ask for the decision as a real user input, never as a free question at the end of the text:
-  - Use the session's structured question tool (e.g. AskUserQuestion in Claude Code, a decision card in a project thread). Only if there is none, ask with exactly these two numbered options and wait.
-  - Question: `R-001 Title: approved?`
-  - Exactly two options:
-    1. **Approved** (abgenommen): the result is accepted as it is.
-    2. **Rejected with reason/correction** (abgelehnt mit Begründung/Korrektur): Andreas enters what is wrong and what should be different (via the tool's free-text/"Other" field, or in the next message).
-  - If Andreas chooses rejection without giving a reason, ask once for the reason/correction before moving on. Do not continue to the next entry without a decision.
+Andreas does not want to read. He wants to see the result and decide. You do all the work: starting servers, checking out branches, building, merging, deploying.
 
-## Material in the side panel (required)
-Open the material at the same time as the chat message, so Andreas sees on the right how the task was solved: images, texts, a prototype, or the web page itself.
-1. Get the material from the "Material" field in Review.md and from `presentation/R-001/`.
-2. If it is missing or not meaningful, create it now before presenting, the same way /develop would: start the app and take screenshots, render the text or document, build a prototype, or write a short HTML page `presentation/R-001/index.html` with what changed, key excerpts, and test results. Record it in the Material field.
-3. Open it in the side panel on the right, using what the session offers:
-   - Web page, UI, or prototype: start the app or a local server if needed and open the page in the built-in browser or preview pane (e.g. preview_start or the browser tools in the Claude desktop app). Navigate directly to the changed part.
-   - Images, texts, documents, or several pieces: open `presentation/R-001/index.html` (or the single file) in the preview pane, or publish it as an artifact and open that in the side panel.
-4. Only if the session truly cannot open anything on the right: give a clickable link to the material (URL or file path) in the first line of the message and say why it could not be opened. The material itself must still exist.
+## Hard rules
+- One entry at a time. Wait for the decision before the next one.
+- Chat text per entry: the header `R-001 Title (2 of 5)` plus at most 2 sentences on what the task was. Nothing else.
+- Forbidden in the chat: shell commands or code blocks, "check it yourself" / "open localhost..." instructions, "Open points" / "Offen" lists, bullet lists of implementation details, branch or deploy status. If something needs doing, do it yourself.
+- The result MUST be visible on the right (side panel / built-in browser / preview) before you ask. Never present text-only.
+- If something is a real problem Andreas must know (e.g. a check failed), say it in one short sentence, not a list.
 
-## Steps
-1. Read Review.md. Take entries with "Presented: no". Tell Andreas in one line how many there are, then start with the first.
-2. Present each entry following the rules above (material on the right, short text in the chat) and wait for the decision.
-3. Record the decision:
-- Approved: set "Presented: yes, approved" in Review.md and the entry in Tasks.md to "done" (if not already).
-- Rejected with reason/correction: set "Presented: yes, rejected" in Review.md and add "Rejection: <reason/correction in Andreas's words>". Then turn the correction into a follow-up requirement with a suffixed ID (e.g. R-001a) as in step 4, referencing the original ID and quoting the reason, and queue it in Tasks.md with status "open" so /develop picks it up. If the correction is unclear, ask before queuing; until then it stays in Plan.md with status "question pending".
-4. New requirements and changes: during or after the presentation Andreas may raise new requirements or changes, not just approve or reject. Treat each one like /define:
-- Record it in Plan.md: a new ID (R-00x) for a new requirement, or a suffixed ID (e.g. R-001a) when it modifies a presented one, with a reference to the original ID.
-- Work out the implementation details: affected files, steps, risks, testable acceptance criteria.
-- Ask clarifying questions if anything is unclear (bundled, few and targeted); unclear items stay in Plan.md with status "question pending".
-- Queue clarified items in Tasks.md with status "open" in the Tasks.md format, so /develop picks them up. Never overwrite existing entries, only append.
-- Then continue with the next entry.
-5. At the end, a short tally: approved, rejected (with follow-up IDs), new requirements added, still pending. Point to /develop if new tasks are queued.
+## 1. Prepare the preview yourself (before writing anything)
+Use the "Preview" and "Material" fields in Review.md, the project's README/CLAUDE.md, and package.json/scripts to find out how to run it.
+- Check out the entry's branch (or worktree) noted in Review.md. Stash or commit nothing of Andreas's own work without asking; if the working tree is dirty, use a separate worktree.
+- Install/build if needed and start the local server or preview (e.g. `npm run build && npx vite preview`, the project's `up.sh`, `npm run dev`) in the background. Restart a server that is already running on an old build. Wait until the URL responds.
+- Open the changed page in the side panel on the right: preview_start or the built-in browser tools in the Claude desktop app (or Claude in Chrome / the IDE preview, whatever the session has). Navigate and scroll directly to the changed part; check desktop and, if relevant, mobile width.
+- Not a web feature: open the material from `presentation/R-001/` (images, rendered text, prototype, or a summary page `index.html`) in the side panel, or publish it as an artifact and open that. If no material exists, create it first (screenshots, rendered result, short HTML page).
+- Only if the session truly cannot show anything on the right: post one clickable link (URL) and one sentence why. Still never post commands.
+
+## 2. Ask for the decision
+Ask as a real user input with the session's structured question tool (AskUserQuestion in Claude Code, a decision card in a project thread). Only if there is none, ask the same two numbered options and wait.
+- Question: `R-001 Title: approved?`
+- Exactly two options:
+  1. **Approved** (abgenommen)
+  2. **Rejected with reason/correction** (abgelehnt mit Begründung/Korrektur), with free text for the reason
+- If rejected without a reason, ask once for it. Never continue without a decision.
+
+## 3. Act on the decision
+**Approved** means Andreas approves shipping this entry. Do everything yourself, without further questions:
+- Merge the entry's branch into main (or the project's default branch) and resolve trivial conflicts; push.
+- Upload/deploy the way the project does it (deploy script, CI on push, hosting CLI; see README/CLAUDE.md and the "Deploy" field in Review.md). Wait for it to finish and check the live page once.
+- Set "Presented: yes, approved" in Review.md and the entry in Tasks.md to "done".
+- Confirm in one sentence (e.g. "R-003 is live."). If merge or deploy fails, say so in one sentence, fix what you can, and keep the entry marked.
+- If several approved entries share one branch, merge and deploy once after the last of them has been decided, unless a rejected entry is on the same branch; then ask how to proceed.
+
+**Rejected with reason/correction:**
+- Set "Presented: yes, rejected" in Review.md with "Rejection: <Andreas's words>". Do not merge or deploy.
+- Turn the correction into a follow-up requirement with a suffixed ID (e.g. R-001a) like /define: record it in Plan.md with a reference to the original ID, work out the details, ask only if truly unclear (then it stays "question pending"), and queue it in Tasks.md with status "open" so /develop picks it up.
+
+## Other new requirements
+If Andreas raises new requirements during the presentation, capture them the same way (new ID in Plan.md, details, queue in Tasks.md), then continue with the next entry.
+
+## End
+Stop the preview servers you started. One short line: approved and live, rejected (follow-up IDs), new tasks queued. Point to /develop if tasks are queued.
