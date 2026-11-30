@@ -20,6 +20,17 @@ Use subagents when they make the work faster or the result more reliable. You (t
 - Give each subagent a self-contained brief: the entry from Tasks.md, relevant files, constraints, and exactly what to return.
 - Do not use subagents for trivial entries where the overhead is larger than the gain.
 
+## Presentation material (required)
+Every finished entry must come with material that /present can open in the side panel to show how the task was solved. Text in the chat alone is never enough.
+- Store it in `presentation/R-001/` in the project (create the folder) or reference a URL.
+- Pick what shows the result best:
+  - Web page or UI: the URL of the running app/page (note how to start it) plus screenshots of the changed screens, ideally before/after.
+  - Prototype or design: a self-contained HTML prototype or images.
+  - Texts or documents: the rendered result (HTML, Markdown, or PDF), not just the file name.
+  - Backend, data, config, or refactoring without a UI: a short HTML page `presentation/R-001/index.html` with what changed, key code excerpts or a diff, and test output or sample input/output.
+- When several pieces belong together, add `presentation/R-001/index.html` that combines them (images embedded, short captions), so /present can open one page.
+- Take screenshots with the browser tools available in the session (built-in browser, Claude in Chrome, Playwright, or similar).
+
 ## Steps
 1. Read Tasks.md and Plan.md. Collect all entries with status "open".
 2. Choose the execution order yourself, not file order, to avoid rework later:
@@ -41,11 +52,12 @@ Then create the live checklist (see above).
 - Implement following the steps in the entry (yourself or via a subagent); decide small deviations yourself and note them.
 - Verify: run tests/build, check off each acceptance criterion; use a review subagent where useful (see above).
 - In a Git repo: one commit per requirement on a shared branch, commit message with the ID (e.g. "R-001: Title").
+- Create presentation material (required, see "Presentation material" below). An entry without material is not done.
 - Set status to "done", tick it in the checklist, and append an entry to Review.md:
 ## R-001 Title
 Summary: 1-2 sentences on what was requested, in plain words
 Result: what was built
-Open: how to see the result directly: a URL (local dev server or deployed), a file path, a PR/commit link, or the command to start it
+Material: what /present shows in the side panel to prove how the task was solved, e.g. a URL of the running page, screenshots, a prototype, a rendered text/document, a before/after comparison (paths under presentation/R-001/ or URLs)
 Changed files: ...
 Verification: what was tested and how, result
 Open points: ...
