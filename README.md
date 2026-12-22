@@ -20,24 +20,13 @@ The loop repeats until everything is approved.
 
 | Way | Commands | Available in | Updates |
 |---|---|---|---|
-| **claude.ai account skills (recommended)** | `/define`, `/develop`, `/present` | All Claude Code sessions signed in with the account: terminal, cloud, project threads, Cowork | Save the new version to the account after each change |
-| Symlink to a local clone | `/define`, `/develop`, `/present` | Local sessions on this machine only | `git pull` |
+| **Personal skills: symlink to a local clone (recommended)** | `/define`, `/develop`, `/present` | All local sessions on this machine (terminal and desktop app) | `git pull` |
+| **claude.ai account skills (in addition, for the cloud)** | Listed in the desktop app as `anthropic-skills:define` etc. | Cloud sessions, project threads, Cowork, and local sessions signed in with the account | Save the new version to the account after each change |
 | Plugin | `/workflow:define`, `/workflow:develop`, `/workflow:present` | Wherever the plugin is installed | Automatic |
 
-Use one way only. A copy in `~/.claude/skills/` takes precedence over the account skill of the same name, so an old copy there hides the current version.
+Cloud sessions do not read `~/.claude/skills/` on your machine, and the `anthropic-skills:` prefix of account skills cannot be changed. For short names in the cloud too, commit the skills to `.claude/skills/` in the repository you work in.
 
-### Recommended: claude.ai account skills
-
-1. Save the three skills to the account, either by asking Claude to propose them from this repo and saving the review cards, or by uploading them at [claude.ai/customize/skills/yours](https://claude.ai/customize/skills/yours). Make sure they are turned on.
-2. In the terminal, sign in with `/login` using the same account (Claude Code v2.1.273 or later) and restart Claude Code. Account skills are downloaded at session start.
-3. Run `/skills`: the three skills are listed under `claude.ai sync`.
-4. If present, remove old copies: `~/.claude/skills/define`, `~/.claude/skills/develop`, `~/.claude/skills/present`.
-
-The account is not connected to this repo. After every merged change to a `SKILL.md`, save the new version to the account again. Sessions pick it up at their next start.
-
-### Alternative: symlink to a local clone
-
-For local sessions only, with updates through Git:
+### Local sessions: symlink to a clone
 
 ```
 git clone https://github.com/andreas-david/claude-workflow ~/claude-workflow
@@ -45,7 +34,13 @@ mkdir -p ~/.claude/skills
 for s in define develop present; do ln -sfn ~/claude-workflow/skills/$s ~/.claude/skills/$s; done
 ```
 
-If `~/.claude/skills/define` (or `develop`, `present`) already exists as a real folder, remove it first. Updates then only need `git -C ~/claude-workflow pull` (e.g. as a cron job).
+If `~/.claude/skills/define` (or `develop`, `present`) already exists as a real folder, move it away first. Start a new session, then type `/define`. Updates only need `git -C ~/claude-workflow pull` (e.g. as a cron job).
+
+If the account skills are on as well, the menu shows both. `/define` runs the personal skill, `/anthropic-skills:define` the account skill.
+
+### Cloud sessions: claude.ai account skills
+
+Save the three skills to the account, either by asking Claude to propose them from this repo and saving the review cards, or by uploading them at [claude.ai/customize/skills/yours](https://claude.ai/customize/skills/yours). Make sure they are turned on. The account is not connected to this repo: after every merged change to a `SKILL.md`, save the new version again. Sessions pick it up at their next start.
 
 ### Alternative: plugin (auto-updating, with prefix)
 
