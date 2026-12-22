@@ -1,6 +1,6 @@
 ---
 name: develop
-description: Use when the user runs /develop: picks a sensible order for the open requirements in Tasks.md, works through them on its own with a live checklist, uses subagents where that is faster or for independent review, and logs each finished one in Review.md.
+description: 'Use when the user runs /develop: picks a sensible order for the open requirements in Tasks.md, works through them on its own with a live checklist, uses subagents where that is faster or for independent review, and logs each finished one in Review.md.'
 ---
 # /develop: Work through requirements autonomously
 

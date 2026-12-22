@@ -1,6 +1,6 @@
 ---
 name: present
-description: Use when the user runs /present: shows finished requirements from Review.md one at a time by starting the preview itself and opening it in the side panel, with only 1-2 sentences in the chat, asks "approved" or "rejected with reason", and on approval merges, pushes and deploys on its own.
+description: 'Use when the user runs /present: shows finished requirements from Review.md one at a time by starting the preview itself and opening it in the side panel, with only 1-2 sentences in the chat, asks "approved" or "rejected with reason", and on approval merges, pushes and deploys on its own.'
 ---
 # /present: Show results one at a time
 
