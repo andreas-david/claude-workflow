@@ -1,6 +1,6 @@
 ---
 name: define
-description: Use when the user runs /define or wants to capture requirements: records them in Plan.md, works out implementation details, asks about unclear points, and queues them in Tasks.md.
+description: 'Use when the user runs /define or wants to capture requirements: records them in Plan.md, works out implementation details, asks about unclear points, and queues them in Tasks.md.'
 ---
 # /define: Define requirements
 Working folder: the local project directory. Files: Plan.md, Tasks.md, Review.md (create them if missing). On case-insensitive file systems (macOS) Plan.md and PLAN.md are the same file: if a project plan PLAN.md already exists, append the requirements as a section "Requirements" at its end, never overwrite it, and say so in the overview.

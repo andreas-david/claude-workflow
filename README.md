@@ -16,32 +16,50 @@ Three Claude skills for a simple workflow from requirement to approval.
 
 The loop repeats until everything is approved.
 
-## Installation (auto-updating)
+## Installation
 
-This repo is a Claude Code plugin marketplace. Installed as a plugin, the skills update themselves whenever this repo changes.
+| Way | Commands | Available in | Updates |
+|---|---|---|---|
+| **claude.ai account skills (recommended)** | `/define`, `/develop`, `/present` | All Claude Code sessions signed in with the account: terminal, cloud, project threads, Cowork | Save the new version to the account after each change |
+| Symlink to a local clone | `/define`, `/develop`, `/present` | Local sessions on this machine only | `git pull` |
+| Plugin | `/workflow:define`, `/workflow:develop`, `/workflow:present` | Wherever the plugin is installed | Automatic |
 
-One-time setup in Claude Code:
+Use one way only. A copy in `~/.claude/skills/` takes precedence over the account skill of the same name, so an old copy there hides the current version.
+
+### Recommended: claude.ai account skills
+
+1. Save the three skills to the account, either by asking Claude to propose them from this repo and saving the review cards, or by uploading them at [claude.ai/customize/skills/yours](https://claude.ai/customize/skills/yours). Make sure they are turned on.
+2. In the terminal, sign in with `/login` using the same account (Claude Code v2.1.273 or later) and restart Claude Code. Account skills are downloaded at session start.
+3. Run `/skills`: the three skills are listed under `claude.ai sync`.
+4. If present, remove old copies: `~/.claude/skills/define`, `~/.claude/skills/develop`, `~/.claude/skills/present`.
+
+The account is not connected to this repo. After every merged change to a `SKILL.md`, save the new version to the account again. Sessions pick it up at their next start.
+
+### Alternative: symlink to a local clone
+
+For local sessions only, with updates through Git:
+
+```
+git clone https://github.com/andreas-david/claude-workflow ~/claude-workflow
+mkdir -p ~/.claude/skills
+for s in define develop present; do ln -sfn ~/claude-workflow/skills/$s ~/.claude/skills/$s; done
+```
+
+If `~/.claude/skills/define` (or `develop`, `present`) already exists as a real folder, remove it first. Updates then only need `git -C ~/claude-workflow pull` (e.g. as a cron job).
+
+### Alternative: plugin (auto-updating, with prefix)
+
+This repo is also a Claude Code plugin marketplace. Plugin skills always carry the plugin name as a prefix, so the commands are `/workflow:define`, `/workflow:develop`, `/workflow:present`.
 
 ```
 /plugin marketplace add andreas-david/claude-workflow
 /plugin install workflow@claude-workflow
 ```
 
-Then turn on auto-update for this marketplace: run `/plugin`, open **Marketplaces**, select `claude-workflow`, and choose **Enable auto-update**. Claude Code then pulls the latest version at startup. To update by hand at any time: `/plugin marketplace update claude-workflow`.
-
-The skills are then available as `/workflow:define`, `/workflow:develop`, `/workflow:present`.
-
-If you copied the skills to `~/.claude/skills/` before, delete those copies so the plugin version is used.
+Then turn on auto-update: run `/plugin`, open **Marketplaces**, select `claude-workflow`, and choose **Enable auto-update**. To update by hand: `/plugin marketplace update claude-workflow`.
 
 `plugin.json` deliberately has no `version` field, so every commit to `main` counts as a new version. If you add a `version` field later, bump it with every change, otherwise installations will not update.
 
-### Alternative: symlink to a local clone
+## Editing the skills
 
-Without the plugin system, clone the repo and link the skills:
-
-```
-git clone https://github.com/andreas-david/claude-workflow ~/claude-workflow
-for s in define develop present; do ln -sfn ~/claude-workflow/skills/$s ~/.claude/skills/$s; done
-```
-
-Updates then only need `git -C ~/claude-workflow pull` (e.g. as a cron job).
+Keep the `description` in each `SKILL.md` in single quotes. It contains colons, and without quotes the frontmatter is not valid YAML.
